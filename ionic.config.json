@@ -1,0 +1,7 @@
+{
+  "name": "envelope-assigner",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
