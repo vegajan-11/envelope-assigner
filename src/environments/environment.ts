@@ -3,8 +3,14 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  protocol: 'http',
+  username: 'admin', // change to your CouchDB user
+  password: '1234', // change to your CouchDB password
+  host: window.location.hostname, // your laptop IP
+  port: '5984',
 };
+
 
 /*
  * For easier debugging in development mode, you can import the following file

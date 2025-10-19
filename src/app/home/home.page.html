@@ -1,20 +1,84 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Envelope Assigner</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content class="ion-padding page-content">
+    <div class="center-wrapper">
+<div class="spacer"></div>
+  <!-- Member Scan -->
+  <div [hidden]="step !== 'member'" class="scan-member common-card">
+    <div class="avatar-wrapper">
+    <ion-icon name="person-circle-outline" class="avatar-icon"></ion-icon>
   </div>
+    <h2>Tap Member RFID</h2>
+    <ion-input
+      #memberInput
+      type="text"
+      placeholder="Member RFID"
+      [(ngModel)]="memberCode"
+      (keyup.enter)="onMemberScan(memberCode); memberCode = ''">
+    </ion-input>
+
+    <div class="divider">OR</div>
+
+    <ion-input
+      type="text"
+      placeholder="Search by name here."
+      [(ngModel)]="searchQuery"
+      (ionInput)="onSearchName(searchQuery)">
+    </ion-input>
+
+    <ion-list *ngIf="searchResults.length > 0">
+      <ion-item
+        button
+        *ngFor="let m of searchResults"
+        (click)="selectMember(m)">
+        {{ m.firstName }}   {{ m.lastName }} 
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Envelope Scan -->
+<div [hidden]="step !== 'envelope'"  class="member-card common-card">
+
+   <div class="avatar-wrapper">
+    <ion-icon name="mail-open-outline" class="avatar-icon"></ion-icon>
+  </div>
+  <h2>Tap Envelope</h2>
+
+  <!-- POS-style member card -->
+  <ion-card color="light">
+    <ion-card-header>
+      <ion-card-title>{{ currentMember?.firstName }} {{ currentMember?.lastName }}</ion-card-title>
+      
+    </ion-card-header>
+    <ion-card-content>
+      Ready to assign envelope.
+    </ion-card-content>
+  </ion-card>
+
+  <ion-input
+    #envelopeInput
+    type="text"
+    placeholder="Envelope RFID"
+    [(ngModel)]="envelopeCode"
+    (keyup.enter)="onEnvelopeScan(envelopeCode); envelopeCode = ''">
+  </ion-input>
+</div>
+  <!-- Success -->
+  <div *ngIf="step === 'success'" class="success-message success-card common-card">
+      <ion-icon name="checkmark" class="avatar-icon"></ion-icon>
+    <h2>✅ Envelope Assigned</h2>
+    <p>{{ currentMember?.name }}'s envelope recorded successfully.</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="step === 'error'" class="error-message error-card common-card">
+     <ion-icon name="close" class="avatar-icon"></ion-icon>
+    <h2>Error</h2>
+    <p>{{ errorMessage }}</p>
+  </div>
+</div>
 </ion-content>
